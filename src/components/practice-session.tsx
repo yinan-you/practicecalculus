@@ -137,8 +137,8 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
   const customCollapsedHint = customFilter?.query;
 
   return (
-    <div className="flex w-full flex-col gap-10">
-      <section className="rounded-2xl border border-black/[.06] bg-white/70 p-5 shadow-sm backdrop-blur-sm sm:p-6 dark:border-white/[.08] dark:bg-zinc-950/70">
+    <div className="flex w-full flex-col gap-8">
+      <section className="rounded-2xl border border-black/[.1] bg-zinc-50/80 p-4 sm:p-5 dark:border-white/[.12] dark:bg-zinc-900/40">
         <div className="space-y-6">
           <CollapsibleSection
             title="Filter by tags"
@@ -153,7 +153,7 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
             />
           </CollapsibleSection>
 
-          <div className="border-t border-black/[.06] dark:border-white/[.08]" />
+          <div className="border-t border-black/[.1] dark:border-white/[.12]" />
 
           <CollapsibleSection
             title="Describe what you want to practice"
@@ -175,21 +175,36 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
       </section>
 
       <section className="space-y-5">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        {currentQuestion ? (
+          <QuestionCard
+            question={currentQuestion}
+            isSolutionOpen={isSolutionOpen}
+            onToggleSolution={() => setIsSolutionOpen((open) => !open)}
+          />
+        ) : (
+          <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-black/[.2] px-6 py-14 text-center dark:border-white/[.25]">
+            <p className="max-w-sm text-base leading-relaxed text-zinc-700 dark:text-zinc-300">
+              {hasNoMatches
+                ? "No questions match these filters. Try removing some or broadening your search."
+                : "Set your filters above, then press Enter or click Start practice."}
+            </p>
+          </div>
+        )}
+
+        {/* Sticky so "Next question" stays reachable below long questions/solutions. */}
+        <div className="sticky bottom-3 z-10 flex flex-col gap-3 rounded-2xl border border-black/[.1] bg-white/95 px-4 py-3 shadow-md backdrop-blur sm:flex-row sm:items-center sm:justify-between dark:border-white/[.15] dark:bg-zinc-950/95">
           <button
             type="button"
             onClick={generateNextQuestion}
             disabled={hasNoMatches}
-            className="rounded-full bg-zinc-900 px-6 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:bg-zinc-800 hover:shadow disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none dark:bg-zinc-50 dark:text-zinc-900 dark:hover:bg-white"
+            className="btn-primary"
           >
             {currentQuestion ? "Next question" : "Start practice"}
           </button>
 
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-500">
-            <span className="inline-flex items-center rounded-full bg-zinc-100 px-2.5 py-0.5 text-xs font-medium text-zinc-600 dark:bg-zinc-800 dark:text-zinc-300">
-              {matchingQuestions.length} matching
-            </span>
-            <span aria-hidden className="text-zinc-300 dark:text-zinc-600">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-zinc-700 dark:text-zinc-300">
+            <span className="tag-pill">{matchingQuestions.length} matching</span>
+            <span aria-hidden className="text-zinc-400 dark:text-zinc-500">
               ·
             </span>
             <span className="inline-flex items-center gap-1.5">
@@ -198,7 +213,7 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
             </span>
             {currentQuestion?.solution && (
               <>
-                <span aria-hidden className="text-zinc-300 dark:text-zinc-600">
+                <span aria-hidden className="text-zinc-400 dark:text-zinc-500">
                   ·
                 </span>
                 <span className="inline-flex items-center gap-1.5">
@@ -209,22 +224,6 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
             )}
           </div>
         </div>
-
-        {currentQuestion ? (
-          <QuestionCard
-            question={currentQuestion}
-            isSolutionOpen={isSolutionOpen}
-            onToggleSolution={() => setIsSolutionOpen((open) => !open)}
-          />
-        ) : (
-          <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-black/[.1] bg-white/50 px-6 py-14 text-center dark:border-white/[.14] dark:bg-zinc-950/40">
-            <p className="max-w-sm text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
-              {hasNoMatches
-                ? "No questions match these filters. Try removing some or broadening your search."
-                : "Set your filters above, then press Enter or click Start practice."}
-            </p>
-          </div>
-        )}
       </section>
     </div>
   );

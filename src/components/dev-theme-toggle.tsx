@@ -37,7 +37,7 @@ export function DevThemeToggle() {
       type="button"
       onClick={toggle}
       title="Dev only: toggle light/dark"
-      className="fixed bottom-4 right-4 z-50 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm hover:bg-zinc-100 dark:border-white/15 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+      className="fixed right-3 top-3 z-50 rounded-full border border-black/10 bg-white px-3 py-1.5 text-xs font-medium text-zinc-800 shadow-sm hover:bg-zinc-100 dark:border-white/15 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
     >
       {isDark ? "Dark" : "Light"} (dev)
     </button>
