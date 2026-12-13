@@ -264,7 +264,9 @@ When adding a filter dimension, update this file **and** `scripts/stability-chec
 
 Chip filter state + visibility. Do **not** hardcode dimension-specific logic here; it reads from `FILTER_DIMENSIONS`. `getMatchingQuestions` now delegates to the requirement engine via `compileFiltersToRequirement` + `getMatchingByRequirement` (behavior identical, guarded by `scripts/stability-check.ts`).
 
-Exports: `Filters`, `matchesFilters`, `getMatchingQuestions`, `getVisibleValues`, `getVisibleValuesByDimension`, `toggleFilter`, `pruneFilters`.
+Chip visibility is also computed through the requirement engine: a dimension's visible values come from `getMatchingQuestions` with that dimension's selections cleared, so match-mode logic lives only in `compileFiltersToRequirement`.
+
+Exports: `Filters`, `getMatchingQuestions`, `getVisibleValues`, `getVisibleValuesByDimension`, `toggleFilter`, `pruneFilters`.
 
 ### `src/lib/requirements.ts`
 

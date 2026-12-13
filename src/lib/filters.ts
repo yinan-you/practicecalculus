@@ -24,47 +24,6 @@ function getSelected(filters: Filters, dimensionId: CoreDimensionId): string[] {
   return filters[dimensionId] ?? [];
 }
 
-function dimensionMatches(
-  question: Question,
-  dimensionId: CoreDimensionId,
-  selected: string[],
-): boolean {
-  if (selected.length === 0) {
-    return true;
-  }
-
-  const questionTags = question.tags[dimensionId] ?? [];
-  const mode = FILTER_DIMENSION_REGISTRY[dimensionId].matchMode;
-
-  return mode === "all"
-    ? selected.every((tag) => questionTags.includes(tag))
-    : selected.some((tag) => questionTags.includes(tag));
-}
-
-function matchesFiltersExcept(
-  question: Question,
-  filters: Filters,
-  ignoredDimensionId?: CoreDimensionId,
-): boolean {
-  for (const dimension of FILTER_DIMENSIONS) {
-    const dimensionId = dimension.id as CoreDimensionId;
-    if (dimensionId === ignoredDimensionId) {
-      continue;
-    }
-
-    const selected = getSelected(filters, dimensionId);
-    if (!dimensionMatches(question, dimensionId, selected)) {
-      return false;
-    }
-  }
-
-  return true;
-}
-
-export function matchesFilters(question: Question, filters: Filters): boolean {
-  return matchesFiltersExcept(question, filters);
-}
-
 export function getMatchingQuestions(
   questions: Question[],
   filters: Filters,
@@ -87,9 +46,12 @@ export function getVisibleValues(
   dimensionId: CoreDimensionId,
 ): string[] {
   const dimension = FILTER_DIMENSION_REGISTRY[dimensionId];
-  const values = questions
-    .filter((question) => matchesFiltersExcept(question, filters, dimensionId))
-    .flatMap((question) => question.tags[dimensionId] ?? []);
+  // Clearing this dimension's selections means it adds no constraint, so the
+  // requirement engine matches everything allowed by the *other* filters.
+  const values = getMatchingQuestions(questions, {
+    ...filters,
+    [dimensionId]: [],
+  }).flatMap((question) => question.tags[dimensionId] ?? []);
 
   return uniqueInOrder(dimension?.order ?? [], values);
 }
