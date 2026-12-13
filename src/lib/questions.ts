@@ -236,6 +236,12 @@ export type FilterDimension = {
   order?: string[];
   /** Optional per-value display overrides (e.g. "user" → "User-added"). */
   labels?: Record<string, string>;
+  /**
+   * Dev toggle, UI only: set `true` to hide this dimension's chips from the
+   * filter controls (default `false`). Tagging, matching, and the custom (LLM)
+   * filter path are unaffected.
+   */
+  hiddenInChips?: boolean;
 };
 
 export const CORE_DIMENSION_IDS = {
@@ -255,6 +261,7 @@ export const FILTER_DIMENSIONS: FilterDimension[] = [
     multi: true,
     matchMode: "any",
     order: ORIGIN_TAGS,
+    hiddenInChips: true,
     labels: {
       public: "Public",
       user: "User-added",
@@ -266,6 +273,7 @@ export const FILTER_DIMENSIONS: FilterDimension[] = [
     multi: true,
     matchMode: "all",
     order: COURSE_TAGS,
+    hiddenInChips: true,
   },
   {
     id: CORE_DIMENSION_IDS.topic,
@@ -273,6 +281,7 @@ export const FILTER_DIMENSIONS: FilterDimension[] = [
     multi: true,
     matchMode: "any",
     order: TOPICS,
+    hiddenInChips: false,
   },
   {
     id: CORE_DIMENSION_IDS.method,
@@ -280,6 +289,7 @@ export const FILTER_DIMENSIONS: FilterDimension[] = [
     multi: true,
     matchMode: "all",
     order: METHOD_TAGS,
+    hiddenInChips: false,
     labels: {
       simple: "Simple",
       polynomial: "Polynomial",

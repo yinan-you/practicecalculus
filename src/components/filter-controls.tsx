@@ -102,7 +102,7 @@ export function FilterControls({
       {FILTER_DIMENSIONS.map((dimension) => {
         const dimensionId = dimension.id as CoreDimensionId;
         const visible = visibleValues[dimensionId] ?? [];
-        if (visible.length === 0) {
+        if (dimension.hiddenInChips || visible.length === 0) {
           return null;
         }
 
