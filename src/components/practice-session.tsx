@@ -45,10 +45,10 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
     [questions, filters, customFilter],
   );
 
-  useEffect(() => {
+  const resetQuestion = useCallback(() => {
     setCurrentQuestion(null);
     setIsSolutionOpen(false);
-  }, [filters, customFilter]);
+  }, []);
 
   const generateNextQuestion = useCallback(() => {
     const next = pickNextQuestion(matchingQuestions, currentQuestion);
@@ -94,22 +94,29 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
     (dimensionId: CoreDimensionId, value: string) => {
       setCustomFilter(null);
       setFilters((prev) => toggleFilter(questions, prev, dimensionId, value));
+      resetQuestion();
     },
-    [questions],
+    [questions, resetQuestion],
   );
 
   const handleClear = () => {
     setCustomFilter(null);
     setFilters(EMPTY_FILTERS);
+    resetQuestion();
   };
 
-  const handleApplyCustomFilter = useCallback((next: CustomFilter) => {
-    setCustomFilter(next);
-  }, []);
+  const handleApplyCustomFilter = useCallback(
+    (next: CustomFilter) => {
+      setCustomFilter(next);
+      resetQuestion();
+    },
+    [resetQuestion],
+  );
 
   const handleClearCustomFilter = useCallback(() => {
     setCustomFilter(null);
-  }, []);
+    resetQuestion();
+  }, [resetQuestion]);
 
   const hasNoMatches = matchingQuestions.length === 0;
 
