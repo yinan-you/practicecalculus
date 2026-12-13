@@ -25,7 +25,7 @@ export function QuestionIdCopy({ questionId }: QuestionIdCopyProps) {
         type="button"
         onClick={handleCopy}
         aria-label={`Copy question ID ${questionId}`}
-        className="rounded-md p-1.5 text-zinc-400 opacity-40 transition-opacity hover:bg-zinc-100 hover:text-zinc-600 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-400/60 dark:hover:bg-zinc-800 dark:hover:text-zinc-300"
+        className="rounded-md p-1.5 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-800 dark:hover:text-zinc-200"
       >
         <svg
           aria-hidden="true"
@@ -43,7 +43,7 @@ export function QuestionIdCopy({ questionId }: QuestionIdCopyProps) {
       </button>
       <span
         role="status"
-        className="pointer-events-none absolute right-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-md border border-black/[.08] bg-white px-2 py-1 font-mono text-xs text-zinc-600 opacity-0 shadow-sm transition-opacity group-hover/id:opacity-100 group-focus-within/id:opacity-100 dark:border-white/[.12] dark:bg-zinc-900 dark:text-zinc-300"
+        className="pointer-events-none absolute right-0 top-full z-10 mt-1.5 whitespace-nowrap rounded-md border border-black/[.08] bg-white px-2 py-1 font-mono text-xs text-zinc-700 opacity-0 shadow-sm transition-opacity group-hover/id:opacity-100 group-focus-within/id:opacity-100 dark:border-white/[.12] dark:bg-zinc-900 dark:text-zinc-300"
       >
         {copied ? "Copied!" : questionId}
       </span>

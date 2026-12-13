@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FILTER_DIMENSIONS, type CoreDimensionId } from "@/lib/questions";
 import type { Filters } from "@/lib/filters";
+import { Chevron } from "@/components/chevron";
 
 type FilterControlsProps = {
   filters: Filters;
@@ -27,29 +28,12 @@ function Chip({
       aria-pressed={selected}
       className={
         selected
-          ? "rounded-full border border-black bg-black px-3 py-1.5 text-sm font-medium text-white dark:border-white dark:bg-white dark:text-black"
-          : "rounded-full border border-black/[.12] bg-white px-3 py-1.5 text-sm font-medium text-zinc-700 hover:border-black/[.3] dark:border-white/[.18] dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-white/[.4]"
+          ? "rounded-full border border-black bg-black px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-700 dark:border-white dark:bg-white dark:text-black dark:hover:bg-zinc-300"
+          : "rounded-full border border-black/[.2] bg-white px-3 py-1.5 text-sm font-medium text-zinc-800 transition-colors hover:border-black/[.4] hover:bg-zinc-100 dark:border-white/[.25] dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-white/[.5] dark:hover:bg-zinc-800"
       }
     >
       {label}
     </button>
-  );
-}
-
-function Chevron({ expanded }: { expanded: boolean }) {
-  return (
-    <svg
-      aria-hidden
-      viewBox="0 0 16 16"
-      className={`h-3.5 w-3.5 shrink-0 text-zinc-400 transition-transform ${expanded ? "rotate-90" : ""}`}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    >
-      <path d="M6 4l4 4-4 4" />
-    </svg>
   );
 }
 
@@ -73,11 +57,9 @@ function FilterGroup({
         className="mb-2 flex w-full items-center gap-1.5 text-left"
       >
         <Chevron expanded={expanded} />
-        <span className="text-xs font-semibold uppercase tracking-wide text-zinc-500">
-          {title}
-        </span>
+        <span className="section-label">{title}</span>
         {!expanded && selectedCount > 0 && (
-          <span className="text-xs font-medium text-zinc-400">
+          <span className="text-xs font-medium text-zinc-600 dark:text-zinc-400">
             · {selectedCount} selected
           </span>
         )}
@@ -130,7 +112,7 @@ export function FilterControls({
         <button
           type="button"
           onClick={onClear}
-          className="text-sm font-medium text-zinc-500 underline-offset-4 hover:text-black hover:underline dark:hover:text-zinc-50"
+          className="text-sm font-medium text-zinc-600 underline underline-offset-4 hover:text-black dark:text-zinc-400 dark:hover:text-zinc-50"
         >
           Clear filters
         </button>

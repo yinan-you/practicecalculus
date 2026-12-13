@@ -65,7 +65,8 @@ export function CustomFilterChat({ onApply }: CustomFilterChatProps) {
         onKeyDown={handleKeyDown}
         placeholder="e.g. chain rule for VCE Methods or HSC Advanced, no integration"
         rows={2}
-        className="w-full rounded-2xl border border-black/[.12] bg-white px-4 py-3 text-sm text-zinc-800 outline-none placeholder:text-zinc-400 focus:border-black/[.3] dark:border-white/[.18] dark:bg-zinc-950 dark:text-zinc-200 dark:focus:border-white/[.4]"
+        aria-label="Describe what you want to practice"
+        className="w-full rounded-2xl border border-black/[.2] bg-white px-4 py-3 text-sm text-zinc-800 placeholder:text-zinc-500 focus:border-black/[.5] dark:border-white/[.25] dark:bg-zinc-950 dark:text-zinc-200 dark:placeholder:text-zinc-400 dark:focus:border-white/[.5]"
       />
       {error && <p className="text-sm text-red-600 dark:text-red-400">{error}</p>}
       {rawContent && (
@@ -77,7 +78,7 @@ export function CustomFilterChat({ onApply }: CustomFilterChatProps) {
         type="button"
         onClick={() => void handleSubmit()}
         disabled={text.trim().length === 0 || isLoading}
-        className="rounded-full border border-black bg-black px-4 py-1.5 text-sm font-medium text-white transition-colors hover:bg-zinc-800 disabled:cursor-not-allowed disabled:opacity-40 dark:border-white dark:bg-white dark:text-black dark:hover:bg-zinc-200"
+        className="btn-primary px-4 py-1.5"
       >
         {isLoading ? "Interpreting…" : "Build filter"}
       </button>
