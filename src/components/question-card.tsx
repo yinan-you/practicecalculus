@@ -1,4 +1,5 @@
 import { FILTER_DIMENSION_REGISTRY, type Question } from "@/lib/questions";
+import { DEFAULT_SHOW_QUESTION_TAGS } from "@/lib/display-settings";
 import { MarkdownMath } from "@/components/markdown-math";
 import { QuestionIdCopy } from "@/components/question-id-copy";
 
@@ -6,6 +7,8 @@ type QuestionCardProps = {
   question: Question;
   isSolutionOpen: boolean;
   onToggleSolution: () => void;
+  /** Whether to render the topic/course/method tag pills. */
+  showTags?: boolean;
 };
 
 const proseBase =
@@ -24,6 +27,7 @@ export function QuestionCard({
   question,
   isSolutionOpen,
   onToggleSolution,
+  showTags = DEFAULT_SHOW_QUESTION_TAGS,
 }: QuestionCardProps) {
   const tags = [
     ...(question.tags.topic ?? []).map((tag) => ({
@@ -49,13 +53,15 @@ export function QuestionCard({
         <QuestionIdCopy questionId={question.id} />
       </div>
 
-      <div className="mb-5 flex flex-wrap gap-2 pr-8">
-        {tags.map((tag) => (
-          <span key={tag.key} className="tag-pill">
-            {tag.text}
-          </span>
-        ))}
-      </div>
+      {showTags && (
+        <div className="mb-5 flex flex-wrap gap-2 pr-8">
+          {tags.map((tag) => (
+            <span key={tag.key} className="tag-pill">
+              {tag.text}
+            </span>
+          ))}
+        </div>
+      )}
 
       {question.stem && (
         <MarkdownMath className={`${proseBase} text-lg leading-8`}>

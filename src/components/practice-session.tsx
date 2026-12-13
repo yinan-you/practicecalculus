@@ -14,6 +14,7 @@ import {
   type Requirement,
 } from "@/lib/requirements";
 import { pickNextQuestion } from "@/lib/session";
+import { DEFAULT_SHOW_QUESTION_TAGS } from "@/lib/display-settings";
 import { FilterControls } from "@/components/filter-controls";
 import { QuestionCard } from "@/components/question-card";
 import { ActiveFilterBanner } from "@/components/active-filter-banner";
@@ -31,6 +32,8 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
   const [customFilter, setCustomFilter] = useState<CustomFilter | null>(null);
   const [currentQuestion, setCurrentQuestion] = useState<Question | null>(null);
   const [isSolutionOpen, setIsSolutionOpen] = useState(false);
+  // Seeded from code config; wire a UI toggle to `setShowQuestionTags` later.
+  const [showQuestionTags] = useState(DEFAULT_SHOW_QUESTION_TAGS);
 
   const visibleValues = useMemo(
     () => getVisibleValuesByDimension(questions, filters),
@@ -180,6 +183,7 @@ export function PracticeSession({ questions }: PracticeSessionProps) {
             question={currentQuestion}
             isSolutionOpen={isSolutionOpen}
             onToggleSolution={() => setIsSolutionOpen((open) => !open)}
+            showTags={showQuestionTags}
           />
         ) : (
           <div className="flex w-full flex-col items-center justify-center rounded-2xl border border-dashed border-black/[.2] px-6 py-14 text-center dark:border-white/[.25]">
